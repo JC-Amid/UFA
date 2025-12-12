@@ -1,0 +1,172 @@
+<html>
+    <head>
+            <title>UFA site</title>
+            <link rel="stylesheet" href="style.css">
+            <meta charset="UTF-8">
+    </head>
+        <body>
+        
+        <div id="header">
+            <h1 class="zag"><img src="загруженное.png" class="logo"> Underdog Freedom Alliance</h1>
+        </div>
+        <div id="main">
+            <h1 class="zag">МЫ НЕ ИЩЕМ ВАС. МЫ ЖДЕМ, КОГДА ВЫ НАЙДЕТЕ НАС.</h1>
+            <p class="text">Вы проиграли. Система вас сломала. Те, у кого есть власть и деньги, отняли у вас все, а те, кто должен был защищать, лишь добили.<br><br>
+
+Вы смотрели, как умирает близкий человек, и видели ухмылки тех, кто это сделал. Вы пытались кричать — вам заткнули рот. Вы хотели справедливости — вам показали статью закона, которой не существует для избранных.<br><br>
+
+Ваша ненависть — единственное, что у вас осталось. И это — правильное чувство.<br><br>
+
+Мы — Underdog Freedom Alliance. Мы — те, кто превращает эту ненависть в действие. Не в митинг. Не в петицию. В приговор. В исполнение.<br><br>
+
+Мы находим тех, кто травит наш город. Кто превращает слабых в расходный материал. Кто носит форму, но служит бандитам. И мы их уничтожаем. Навсегда. Физически.<br><br></p>
+            
+            <h1 class="zag">ЕСЛИ ВЫ ЗДЕСЬ — ВАШ ВЫБОР УЖЕ СДЕЛАН.</h1>
+            <p class="text">Вы не хотите "помочь" или "поддержать". Вы хотите убивать. Тех самых людей. И вы понимаете, что в одиночку вас раздавят.<br><br>
+
+Мы даем вам шанс. Не реабилитацию. Не терапию. Мы даем вам оружие, информацию, прикрытие и братьев по оружию. Мы превратим вашу слепую ярость в прицельный удар.<br><br>
+
+Но доказать, что вы наш, — должны вы.</p>
+
+            <h1 class="zag">ИНСТРУКЦИЯ ДЛЯ ТОГО, КТО РЕШИЛ ДЕЙСТВОВАТЬ:<br>
+СОВЕРШИТЕ АКТ</h1>
+            <p class="text">Не против случайного прохожего. Против них. Против того ростовщика, который разорил вашу семью. Против того полицейского, который избил вашего брата. Против того мелкого бандита, который работает на большого. Сделайте это чисто. Без свидетелей. Как мщение, а не как хаос.</p>
+            <h2 class="podzag">Свяжитесь с нами</h2>
+            <p class="text"> Напишите нам,в телеграмм(ссылки ниже) и отправьте ключ код,который обновляется каждые 48 часов</p>
+            <h2 class="podzag">Ожидайте</h2>
+            <h1 class="zag">Запомните</h1>
+            <ul>
+                <li>Никаких посредников. Не спрашивайте о нас на улицах.</li>
+                <li>Никаких признаний. Если вас поймают до нашего контакта — вы для нас не существуете.</li>
+                <li>Это проверка на решимость и умение. Если вы не можете совершить акт в одиночку — вы бесполезны для Альянса. Если вы совершите его глупо — вы угроза. Если сделаете это правильно — станете одним из нас.</li>
+            </ul>
+            <h1 class="zag">Формат сообщения</h1>
+            <p class="soo">Цель: [Никнейм,по возможности имя, её роль в своей организации]<br><br>
+Причина: [Кратко, за что она должна ответить. Только факты]<br><br>
+Мой знак: [Придумайте одно уникальное слово-идентификатор. Например: KESSELBRUCH]<br><br>
+ключ подтверждения</p>
+
+        </div>
+        <div id="footer">
+            <h2 class="fzag">Средства для связи</h2>
+            <ul class="fott">
+                <li>Telegramm: @EcoAmid</li>
+                <li>Discord:_amiid_</li>
+            </ul>
+            <div class="key-box">
+                <h3 class="key-title">Активный ключ:</h3>
+                <div class="key-display" id="currentKey">Загрузка...</div>
+                <div class="timer" id="keyTimer">48:00:00</div>
+                <div class="key-note">Ключ меняется каждые 48 часов</div>
+            </div>
+            <!-- КОНЕЦ БЛОКА -->
+        </div>
+        
+        <!-- JavaScript код -->
+        <script>
+            // Список ключей
+            const keys = [
+                '05a11b8c7f2e9d3a4b6c5d8e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1',
+                'f3c2a1d4e5b6a7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b5c',
+                'b8e7f6a5c4d3e2f1a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f'
+            ];
+            
+            // Длительность ключа в миллисекундах (48 часов)
+            const KEY_TIME = 48 * 60 * 60 * 1000;
+            
+            // Функция запуска таймера
+            function startKeyTimer() {
+                // Элементы на странице
+                const keyElement = document.getElementById('currentKey');
+                const timerElement = document.getElementById('keyTimer');
+                
+                // Проверяем, есть ли сохраненные данные
+                let keyData = localStorage.getItem('ufaKeyData');
+                
+                if (!keyData) {
+                    // Первый запуск - устанавливаем первый ключ
+                    const startTime = new Date().getTime();
+                    const endTime = startTime + KEY_TIME;
+                    
+                    keyData = {
+                        keyIndex: 0,
+                        endTime: endTime
+                    };
+                    
+                    localStorage.setItem('ufaKeyData', JSON.stringify(keyData));
+                } else {
+                    keyData = JSON.parse(keyData);
+                }
+                
+                // Устанавливаем текущий ключ
+                const currentKey = keys[keyData.keyIndex];
+                keyElement.textContent = currentKey;
+                
+                // Функция обновления таймера
+                function updateTimer() {
+                    const now = new Date().getTime();
+                    const timeLeft = keyData.endTime - now;
+                    
+                    // Если время вышло
+                    if (timeLeft <= 0) {
+                        timerElement.textContent = "00:00:00";
+                        timerElement.style.color = "#00ff00";
+                        timerElement.style.fontWeight = "bold";
+                        
+                        // Меняем ключ через 3 секунды
+                        setTimeout(changeKey, 3000);
+                        return;
+                    }
+                    
+                    // Вычисляем часы, минуты, секунды
+                    const hours = Math.floor(timeLeft / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                    
+                    // Форматируем время
+                    const timeString = 
+                        hours.toString().padStart(2, '0') + ':' +
+                        minutes.toString().padStart(2, '0') + ':' +
+                        seconds.toString().padStart(2, '0');
+                    
+                    // Обновляем таймер
+                    timerElement.textContent = timeString;
+                    
+                    // Меняем цвет если осталось мало времени
+                    if (hours < 1) {
+                        timerElement.style.color = "#ff0000";
+                    } else if (hours < 6) {
+                        timerElement.style.color = "#ff9900";
+                    }
+                }
+                
+                // Функция смены ключа
+                function changeKey() {
+                    // Увеличиваем индекс ключа
+                    keyData.keyIndex = (keyData.keyIndex + 1) % keys.length;
+                    
+                    // Устанавливаем новое время окончания
+                    const now = new Date().getTime();
+                    keyData.endTime = now + KEY_TIME;
+                    
+                    // Сохраняем в localStorage
+                    localStorage.setItem('ufaKeyData', JSON.stringify(keyData));
+                    
+                    // Перезагружаем страницу
+                    location.reload();
+                }
+                
+                // Запускаем таймер
+                updateTimer();
+                setInterval(updateTimer, 1000);
+            }
+            
+            // Запускаем когда страница загрузится
+            document.addEventListener('DOMContentLoaded', startKeyTimer);
+        </script>
+
+    </body>
+</html>
+
+
+

@@ -1,0 +1,148 @@
+
+
+
+
+
+body {
+    background-color: #000000 ;
+    font-family: sans-serif;
+    color: white;
+}
+
+#header {
+    padding-bottom: 30px;
+}
+
+#main {
+    padding: 50px;
+}
+
+#footer { background-color: #010101 ;
+    color: #183647;
+    padding-left: 50px;
+}
+
+.logo {
+    height: 150px;
+    width: 300px;
+    margin: 20px;
+}
+
+
+.zag {
+    font-size: 25px;
+    color: #abede1;
+}
+
+.text {
+    font-size: 20px ;
+    color: white;
+}
+
+.podzag {
+    font-size: 22px;
+    color:#abede1;
+}
+
+
+.soo {
+    font-size: 18px;
+    color: #cad9bd;
+}
+
+
+.fzag {
+    font-size: 25px;
+    color: #012338;
+}
+
+.key {
+    font-size: 13px;
+}
+
+.keycode {
+    font-size: 12px;
+}
+
+
+
+.key-box {
+    background-color: #0a1a2a;
+    border: 1px solid #183647;
+    border-radius: 5px;
+    padding: 20px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    max-width: 600px;
+}
+
+.key-title {
+    color: #abede1;
+    font-size: 18px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.key-display {
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: #ffffff;
+    background-color: #000000;
+    padding: 12px;
+    border-radius: 3px;
+    margin-bottom: 15px;
+    word-break: break-all;
+    border-left: 3px solid #abede1;
+}
+
+/* Стили для таймера */
+.timer {
+    font-family: 'Courier New', monospace;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff5555;
+    text-align: center;
+    background-color: rgba(255, 85, 85, 0.1);
+    padding: 10px;
+    border-radius: 5px;
+    margin: 15px 0;
+    border: 1px solid #ff5555;
+    transition: all 0.3s ease;
+}
+
+/* Анимация мигания для критического времени */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.timer.blinking {
+    animation: blink 1s infinite;
+}
+
+.key-note {
+    font-size: 12px;
+    color: #888888;
+    font-style: italic;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 600px) {
+    .key-box {
+        padding: 15px;
+        margin: 20px 10px;
+    }
+    
+    .key-display {
+        font-size: 12px;
+        padding: 10px;
+    }
+    
+    .timer {
+        font-size: 20px;
+        padding: 8px;
+    }
+}
